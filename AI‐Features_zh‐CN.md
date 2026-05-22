@@ -1,3 +1,5 @@
+# AI 功能
+
 VirtualPaper 提供三项 AI 驱动的图像处理功能，全部通过 [ONNX Runtime](https://onnxruntime.ai/) **完全本地离线运行**。不会将任何数据发送到外部服务器。
 
 所有模型文件无需打包进安装目录 `Plugins/ML/` 并按需加载——会话初始化一次，在调用间复用。
