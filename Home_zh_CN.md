@@ -4,11 +4,11 @@
 
 ## 页面
 
-- [安装](Installation_zh-CN)
-- [支持的文件类型](Supported-File-Types_zh-CN)
-- [壁纸设置](Wallpaper-Settings_zh-CN)
-- [屏保](Screen-Saver_zh-CN)
-- [AI 功能](AI‐Features_zh‐CN)
-- [Web 交互型壁纸](Web-Interactive-Wallpaper_zh-CN)
-- [参与贡献](Contributing_zh-CN)
-- [常见问题](FAQ_zh-CN)
+- [安装](Installation‐zh_CN)
+- [支持的文件类型](Supported-File-Types_zh_CN)
+- [壁纸设置](Wallpaper-Settings_zh_CN)
+- [屏保](Screen-Saver_zh_CN)
+- [AI 功能](AI‐Features_zh_CN)
+- [Web 交互型壁纸](Web-Interactive-Wallpaper_zh_CN)
+- [参与贡献](Contributing_zh_CN)
+- [常见问题](FAQ_zh_CN)
