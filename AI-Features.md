@@ -1,5 +1,3 @@
-# AI Features
-
 VirtualPaper includes three AI-powered image processing features, all running **fully offline** via [ONNX Runtime](https://onnxruntime.ai/). No data leaves your machine.
 
 All models are bundled under `Plugins/ML/` and loaded on demand — the session is initialized once and reused across calls.
