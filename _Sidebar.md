@@ -1,6 +1,6 @@
 ## Language
 - [English](Home)
-- [中文](Home_zh_CN)
+- [中文](Home.zh.CN)
 
 ## Getting Started
 - [Installation](Installation)
