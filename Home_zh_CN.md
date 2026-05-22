@@ -3,8 +3,7 @@
 欢迎查看 VirtualPaper 使用文档。
 
 ## 页面
-
-- [安装](Installation‐zh_CN)
+- [安装](Installation_zh_CN)
 - [支持的文件类型](Supported-File-Types_zh_CN)
 - [壁纸设置](Wallpaper-Settings_zh_CN)
 - [屏保](Screen-Saver_zh_CN)
