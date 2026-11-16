@@ -1,59 +1,29 @@
-# Image Effects
+# Image editor and effects
 
-The static image editor provides 21 real-time preview effects organized into three groups: **Adjust**, **Special**, and **Blend**. All effects support undo/redo.
+[English](Image-Effects) | [简体中文](Image-Effects.zh.CN)
 
----
+## Projects and export
 
-## Adjust
+Create or open an image project in the creation workspace. The editor supports layers, brushes, selections, cropping and image effects, with undo/redo.
 
-Basic color and tone adjustments.
+Save as **`.vpd`** to keep the editable project and layers. Export a finished image as PNG, BMP, JPEG or JPEG XR for use outside the editor. Exporting an image is separate from saving the editable project. Unsaved changes prompt when closing; save important work before leaving.
 
-| Effect | Description | Parameters |
-|--------|-------------|------------|
-| Grayscale | Convert image to grayscale | None |
-| Invert | Invert image colors | None |
-| Exposure | Adjust image exposure | Slider: -200 ~ 200, default 0 |
-| Brightness | Adjust image brightness | Slider: -100 ~ 100, default 0 |
-| Saturation | Adjust color intensity | Slider: 0 ~ 200, default 100 |
-| Hue | Rotate hue angle | Slider 1: -180 ~ 180 (hue), Slider 2: 0 ~ 100 (intensity) |
-| Contrast | Adjust image contrast | Slider: -100 ~ 100, default 0 |
-| Temperature | Adjust color temperature and tint | Slider 1: -100 ~ 100 (temperature), Slider 2: -100 ~ 100 (tint) |
-| Highlights & Shadows | Adjust highlight and shadow regions | Slider 1: -100 ~ 100 (shadows), Slider 2: -100 ~ 100 (highlights) |
-| Sepia | Apply vintage sepia tone filter | None |
+## Canvas effects
 
----
+Select a layer and open the effects controls. Preview the result, then complete the operation to apply it or cancel to restore the prior state. Available effects include:
 
-## Special
+| Group | Examples |
+| --- | --- |
+| Color and tone | Grayscale, invert, exposure, brightness, saturation, hue, contrast, temperature/tint, highlights/shadows |
+| Artistic | Sepia, emboss, posterization |
+| Spatial and light | Blur, sharpen, vignette, glow, bloom, ripple, straighten, edge detection, morphology, noise |
+| Advanced | Gamma, HSB, luminance to alpha, chroma key, fog, glass, coloring |
+| Blending | Multiply, screen, overlay, soft light |
 
-Visual effects and stylization.
+Use the selected effect's controls for its actual parameter range; not every effect uses the same sliders. Most rendering uses Win2D, with custom shaders for selected effects. [Current effect mapping](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/StaticImg/Utils/EffectMap.cs).
 
-| Effect | Description | Parameters |
-|--------|-------------|------------|
-| Blur | Gaussian blur | Slider: 0 ~ 100, default 0 |
-| Sharpen | Enhance edge clarity | Slider: 0 ~ 100, default 0 |
-| Noise | Add random noise | Slider: 0 ~ 100, default 30 |
-| Vignette | Darken image edges | Slider: 0 ~ 100, default 0 |
-| Glow | Centered glow effect (blur + brightness threshold, no offset) | Slider 1: 0 ~ 100 (blur), Slider 2: 0 ~ 100 (intensity) |
-| Bloom | Blur + brightness threshold bloom | Slider: 0 ~ 100, default 50 |
-| Distort | Ripple distortion (custom shader) | Slider 1: 0 ~ 200 (frequency), Slider 2: -200 ~ 200 (phase) |
+## Drawing and hardware acceleration
 
----
+The main-interface hardware-acceleration setting determines supported drawing-device creation on the next interface start. If a graphics-device error stops editing and saving, follow the message and reopen the last saved project. Do not assume unsaved GPU-backed content can be recovered; save regularly.
 
-## Blend
-
-Layer blend modes controlling how the current layer composites with layers below.
-
-| Effect | Description | Parameters |
-|--------|-------------|------------|
-| Multiply | Multiply colors of upper and lower layers, resulting in darker image | Slider: 0 ~ 100 (intensity), default 0 |
-| Screen | Invert, multiply, then invert again, resulting in brighter image | Slider: 0 ~ 100 (intensity), default 0 |
-| Overlay | Combines Multiply and Screen, preserving contrast | Slider: 0 ~ 100 (intensity), default 0 |
-| Soft Light | Similar to Overlay but with a softer effect | Slider: 0 ~ 100 (intensity), default 0 |
-
----
-
-## Technical Notes
-
-- **Built-in Win2D effects**: Most effects are based on Win2D's built-in `Microsoft.Graphics.Canvas.Effects`, requiring no additional shader files.
-- **Custom shaders**: The Distort (Ripple) effect uses a custom HLSL pixel shader (`.bin` file), loaded via `ShaderLoader`.
-- **Real-time preview**: Effects are previewed on the canvas in real time. Click "Complete" to apply, or "Cancel" to restore.
+These canvas edits differ from [wallpaper playback effects and presets](Effect-Presets), which customize presentation without exporting a new edited image.

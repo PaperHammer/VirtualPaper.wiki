@@ -1,95 +1,46 @@
-VirtualPaper supports interactive web wallpapers packaged as `.zip`, `.rar`, or `.7z` archives.
+# Web interactive wallpapers
 
----
+[English](Web-Interactive-Wallpaper) | [简体中文](Web-Interactive-Wallpaper.zh.CN)
 
-## Package Structure
+## Create and edit a project
 
-The archive must contain a `project.json` at its root, plus an HTML entry file and any assets:
+Create a Web project in the creation workspace. The built-in template supplies an interactive flowing-light example and the project structure. Edit HTML, CSS and JavaScript in the code editor, organize assets in the file tree and use live preview. Markdown and images have their own preview views.
 
-```
+Save the **`.vpw`** project with its entire directory. A `.vpw` file is a versioned manifest listing the project's files and their roles; it is not an archive containing every asset.
+
+**Save As** creates a copy in an empty directory outside the source project, includes unsaved editor text and switches the workspace to that copy. Keep the source project if you want both versions. File-tree Save As applies to an individual file instead of copying the whole project.
+
+## Export and import a wallpaper
+
+Export the project as a wallpaper package, then import it through the library. Supported archives are `.zip`, `.rar` and `.7z`. For a manually prepared package, put `project.json`, the referenced HTML entry and assets at the archive root:
+
+```text
 my-wallpaper.zip
-├── project.json        ← required, VP manifest
-├── index.html          ← HTML entry (path set in project.json)
-├── preview.jpg         ← thumbnail shown in the library (path set in project.json)
-├── style.css
-├── main.js
+├── project.json
+├── index.html
+├── preview.jpg
 └── assets/
-    └── ...
 ```
-
-### `project.json`
-
-This file is **required**. Import will fail if it is missing or if the entry file it references does not exist.
 
 ```json
 {
-  "title":       "My Wallpaper",
-  "description": "A short description.",
-  "authors":     "Your Name",
-  "tags":        "nature;abstract;dark",
-  "file":        "index.html",
-  "preview":     "preview.jpg"
+  "title": "My wallpaper",
+  "description": "An interactive landscape.",
+  "authors": "Your name",
+  "tags": "web;interactive;landscape",
+  "file": "index.html",
+  "preview": "preview.jpg"
 }
 ```
 
-| Field | Required | Default | Description |
-| ----- | -------- | ------- | ----------- |
-| `title` | No | filename | Displayed in the wallpaper library. |
-| `description` | No | `""` | Shown in the detail panel. |
-| `authors` | No | `""` | Author name(s). |
-| `tags` | No | `""` | Semicolon-separated tags used for filtering. |
-| `file` | **Yes** | `index.html` | Relative path to the HTML entry file. |
-| `preview` | No | `preview.jpg` | Relative path to the thumbnail image. If missing, the library shows a placeholder. |
+Use project-relative paths for `file` and `preview`. The referenced entry must exist. Author and tag lists use semicolons in this metadata format. Include files with the rights needed for distribution.
 
----
+## Interaction, effects and network use
 
-## How the Player Renders Your Page
+The wallpaper runs in WebView2 inside VirtualPaper's player shell. Ordinary page pointer events can be used for interaction while the pointer reaches the embedded page. The built-in template is the reference for working mouse interaction. The player shell manages its supported playback controls, scaling and shared effects; this is not a promise that any browser-only application will behave identically as a wallpaper.
 
-After the archive is extracted, `VirtualPaper.PlayerWeb.exe` loads `default.html` — a built-in player shell that includes `base.js` and `run.js`. Your page is embedded inside an `<iframe>` inside this shell:
+Prefer relative local assets for offline wallpapers. Web pages can still make network requests; a local project is not automatically offline or trusted. Only import packages you trust. See [privacy information](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/legal/en-US/README.md#privacy-policy).
 
-```
-WebView2
-└── default.html  (built-in player shell)
-    ├── base.js   (effect filters, time perception, mouseOut dispatcher)
-    └── run.js    (resourceLoad, play, parallax, playback/audio control)
-        └── <iframe src="https://wallpaper.localhost/<wpId>/index.html">
-                └── your index.html
-```
+Opening `.vpw` through Explorer starts Core when needed and opens the project in the editor. If already open, its existing tab is activated.
 
-The shell handles all communication with the host process. **You do not need to implement any JS callbacks in your page.** Mouse events, playback control, effect filters, and time perception are all managed by the built-in shell.
-
-Your `index.html` is a plain web page — write it as you would any standalone web application.
-
----
-
-## Mouse Interaction
-
-Only **cursor presence** is available to your page via standard DOM events:
-
-- The built-in `base.js` dispatches a native `mouseleave` event to `document` when the cursor leaves the wallpaper area.
-- Your page can listen to `document.addEventListener('mouseleave', ...)` and `document.addEventListener('mousemove', ...)` normally — the iframe receives real pointer events while the cursor is over it.
-
-Cursor **coordinates and click forwarding from outside the iframe are not supported**. The cursor must be physically over your iframe for pointer events to reach it.
-
----
-
-## WebView2 Environment
-
-| Setting | Value |
-| ------- | ----- |
-| Virtual host | `https://wallpaper.localhost/<wpId>/` — your entire extracted directory is accessible under this origin |
-| Web security | Disabled (`--disable-web-security`) — cross-origin local file access is allowed |
-| User data folder | `%Temp%\VirtualPaper\WebView2\` (isolated, no shared browser state) |
-| Context menu | Disabled in production builds |
-| Downloads | Cancelled automatically |
-| New windows / popups | Blocked |
-
-All assets referenced by relative paths in your HTML resolve against the virtual host URL, so standard `<script src="...">`, `<link href="...">`, and `fetch(...)` calls work as expected.
-
----
-
-## Notes
-
-- External network requests are not blocked at the player level, but wallpapers should be self-contained for offline use.
-- A crash inside the iframe (your page) does not affect the main VirtualPaper service.
-- The `tags` field in `project.json` uses **semicolons** as separators (e.g. `"nature;abstract"`).
+Developer references: [WebBackdrop guide](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/webbackdrop.md) · [built-in template](https://github.com/PaperHammer/VirtualPaper/tree/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/WebBackdrop/Assets/templates/v1).

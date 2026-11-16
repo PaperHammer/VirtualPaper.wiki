@@ -1,97 +1,46 @@
 # Web 交互型壁纸
 
-VirtualPaper 支持将打包为 `.zip`、`.rar` 或 `.7z` 格式的交互式 web 壁纸。
+[English](Web-Interactive-Wallpaper) | [简体中文](Web-Interactive-Wallpaper.zh.CN)
 
----
+## 新建与编辑工程
 
-## 包结构
+在创作工作区新建 Web 工程，内置模板提供可交互的流光示例与基础目录结构。可在代码编辑器中修改 HTML、CSS、JavaScript，通过文件树整理素材，并查看实时预览；Markdown 和图片提供对应的预览视图。
 
-压缩包根目录必须包含 `project.json`，以及 HTML 入口文件和各类资源：
+保存 **`.vpw`** 时，应一并保留整个工程目录。`.vpw` 是记录文件及其角色的版本化清单，并不是包含全部素材的压缩包。
 
-```
+工程级“另存为”会把项目复制到源目录之外的空目录中，包括编辑器中尚未保存的文本，然后切换到副本。需要同时保留两版时请保留原工程。文件树里的“另存为”仅针对单个文件。
+
+## 导出与导入壁纸
+
+从工程导出壁纸包，再通过壁纸库导入，支持 `.zip`、`.rar`、`.7z`。手工制作时，压缩包根目录应包含 `project.json`、它引用的 HTML 入口和素材：
+
+```text
 my-wallpaper.zip
-├── project.json        ← 必需，VP 清单文件
-├── index.html          ← HTML 入口（路径在 project.json 中配置）
-├── preview.jpg         ← 库中显示的缩略图（路径在 project.json 中配置）
-├── style.css
-├── main.js
+├── project.json
+├── index.html
+├── preview.jpg
 └── assets/
-    └── ...
 ```
-
-### `project.json`
-
-此文件 **必须存在**。缺少该文件或指定的入口文件不存在时，导入将失败。
 
 ```json
 {
-  "title":       "我的壁纸",
-  "description": "一个简短描述。",
-  "authors":     "你的名字",
-  "tags":        "自然;抽象;暗色",
-  "file":        "index.html",
-  "preview":     "preview.jpg"
+  "title": "我的壁纸",
+  "description": "可交互的风景。",
+  "authors": "作者名称",
+  "tags": "web;交互;风景",
+  "file": "index.html",
+  "preview": "preview.jpg"
 }
 ```
 
-| 字段 | 必填 | 默认值 | 描述 |
-| ---- | ---- | ------ | ---- |
-| `title` | 否 | 文件名 | 在壁纸库中显示。 |
-| `description` | 否 | `""` | 在详情面板中显示。 |
-| `authors` | 否 | `""` | 作者名称。 |
-| `tags` | 否 | `""` | 分号分隔的标签，用于过滤。 |
-| `file` | **是** | `index.html` | HTML 入口文件的相对路径。 |
-| `preview` | 否 | `preview.jpg` | 缩略图相对路径。若缺失，库中将显示占位图。 |
+`file` 和 `preview` 使用相对工程路径，引用的入口文件必须存在。该元数据格式中的作者、标签列表用分号分隔。分发素材前请确认已获得相应使用许可。
 
----
+## 交互、效果与联网
 
-## 播放器如何渲染你的页面
+壁纸在 WebView2 中通过 VirtualPaper 播放器壳加载。光标到达内嵌页面时，可使用普通网页指针事件进行交互；可参考内置模板的实际鼠标交互写法。播放器壳管理其支持的播放、缩放和通用效果，但不代表任意浏览器应用作为壁纸时都完全等价。
 
-压缩包解压后，`VirtualPaper.PlayerWeb.exe` 加载 `default.html`——一个内置的播放器壳，内部包含 `base.js` 和 `run.js`。你的页面被嵌入在一个 `<iframe>` 中：
+离线壁纸应优先使用相对路径引用本地素材。网页仍可发起网络请求，本地工程不代表自动离线或可信，请仅导入可信来源的包。相关说明见[隐私政策](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/legal/zh-CN/README.md#privacy-policy)。
 
-```
-WebView2
-└── default.html（内置播放器壳）
-    ├── base.js（特效滤镜、时间感知、mouseOut 转发）
-    └── run.js（resourceLoad、play、视差、播放/音频控制）
-        └── <iframe src="https://wallpaper.localhost/<wpId>/index.html">
-                └── 你的 index.html
-```
+在资源管理器中打开 `.vpw` 时，会在必要时启动 Core 并在编辑器中打开工程；已打开的工程会切换到原标签页。
 
-壳负责处理与宿主进程的所有通信。**你无需在页面中实现任何 JS 回调。** 鼠标事件、播放控制、特效滤镜和时间感知均由内置壳管理。
-
-你的 `index.html` 就是一个普通的网页——按照编写独立 Web 应用的方式编写即可。
-
----
-
-## 鼠标交互
-
-你的页面可以通过标准 DOM 事件使用**光标存在性**：
-
-- 内置的 `base.js` 在光标离开壁纸区域时向 `document` 派发原生的 `mouseleave` 事件。
-- 你的页面可以正常监听 `document.addEventListener('mouseleave', ...)` 和 `document.addEventListener('mousemove', ...)`——光标覆盖 iframe 时，iframe 会正常接收指针事件。
-
-不支持从 iframe 外部转发光标坐标和点击事件。光标必须实际位于 iframe 上方，指针事件才能传递到你的页面。
-
----
-
-## WebView2 环境
-
-| 设置 | 值 |
-| ---- | ---- |
-| 虚拟主机 | `https://wallpaper.localhost/<wpId>/` —— 你的整个解压目录在该源下均可访问 |
-| Web 安全 | 禁用（`--disable-web-security`）——允许跨域本地文件访问 |
-| 用户数据目录 | `%Temp%\VirtualPaper\WebView2\`（隔离，无共享浏览器状态） |
-| 右键菜单 | 生产构建中禁用 |
-| 下载 | 自动取消 |
-| 新窗口 / 弹窗 | 已拦截 |
-
-HTML 中所有相对路径引用的资源均相对于虚拟主机 URL 解析，标准的 `<script src="...">`、`<link href="...">` 和 `fetch(...)` 调用均按预期工作。
-
----
-
-## 注意事项
-
-- 播放器级别不拦截外部网络请求，但建议壁纸保持离线自包含。
-- iframe 内部（你的页面）崩溃不会影响 VirtualPaper 主服务。
-- `project.json` 中的 `tags` 字段使用**分号**作为分隔符（如 `"自然;抽象"`）。
+开发参考：[WebBackdrop 说明](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/webbackdrop.md) · [内置模板](https://github.com/PaperHammer/VirtualPaper/tree/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/WebBackdrop/Assets/templates/v1)。

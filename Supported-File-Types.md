@@ -1,47 +1,35 @@
-## File Type → Runtime Type Mapping
+# Supported file types
 
-Internally, each file type (`FileType`) is mapped to a `RuntimeType` that determines how it is rendered. Understanding this mapping explains the behavior differences between types.
+[English](Supported-File-Types) | [简体中文](Supported-File-Types.zh.CN)
 
-| Wallpaper Type  | Extensions                                    | `FileType`  | `RuntimeType`             |
-| --------------- | --------------------------------------------- | ----------- | ------------------------- |
-| Still Image     | `.jpg` `.jpeg` `.bmp` `.png` `.svg` `.webp`   | `FImage`    | `RImage` or `RImage3D` ¹  |
-| Motion Picture  | `.gif` `.apng`                                | `FGif`      | `RImage` or `RImage3D` ¹  |
-| Video           | `.mp4` `.webm`                                | `FVideo`    | `RVideo`                  |
-| Web Interactive | `.zip` `.rar` `.7z`                           | `FWebZip`   | `RWeb`                    |
+## Wallpaper library
 
-> ¹ When a Still Image or Motion Picture is imported, a dialog asks whether to apply **3D Parallax**. Choosing yes triggers depth estimation (MiDaS) and sets the runtime type to `RImage3D`. See [AI Features](AI-Features) for depth estimation details.
+| Content | Extensions |
+| --- | --- |
+| Still images | `.jpg`, `.jpeg`, `.bmp`, `.png`, `.svg`, `.webp` |
+| Animated images | `.gif`, `.apng` |
+| Video | `.mp4`, `.webm` |
+| Web wallpaper packages | `.zip`, `.rar`, `.7z` containing a supported Web project |
 
-All four `RuntimeType` values share the same player process (`VirtualPaper.PlayerWeb.exe`) backed by a WebView2 host. `RVideo` disables mouse parallax input forwarding; the other three types enable it.
+The importer checks file contents as well as extensions. Renaming an unsupported file does not convert it. Video playback also depends on WebView2 and the system's available codecs.
 
----
+Multi-file and folder imports skip unsupported files and continue with the other inputs. Afterward, the summary reports imported items and problems. Click an unsupported file's path to locate it in Explorer. See [Wallpaper library](Wallpaper-Library).
 
-## File Validation
+## Editable projects
 
-Files are validated by **magic bytes** (file header), not just by extension. A file with a mismatched extension is rejected at import time.
+| Format | Purpose |
+| --- | --- |
+| `.vpd` | Layered image project |
+| `.vpw` | Web project manifest; keep the project directory and assets together |
 
-| Type | Magic bytes checked |
-| ---- | ------------------- |
-| `.jpg` / `.jpeg` | `FF D8 FF` |
-| `.bmp` | `42 4D` |
-| `.png` | `89 50 4E 47 0D 0A 1A 0A` |
-| `.svg` | `3C 73 76 67` (`<svg`) or `3C 3F 78 6D` (`<?xm`) |
-| `.gif` | `47 49 46 38 39 61` (GIF89a) or `47 49 46 38 37 61` (GIF87a) |
-| `.mp4` | `66 74 79 70` (`ftyp`, at offset 4) |
-| `.webm` | `1A 45 DF A3` (EBML) |
-| `.zip` | `50 4B 03 04` / `50 4B 05 06` / `50 4B 07 08` |
-| `.rar` | `52 61 72 21 1A 07` (RAR4) or `52 61 72 21 1A 07 01 00` (RAR5) |
-| `.7z` | `37 7A BC AF 27 1C` |
+Open these in the creation workspace or through **Open with VirtualPaper** in Explorer. They are editable projects, not interchangeable with Web wallpaper import archives.
 
----
+The image editor exports PNG, BMP, JPEG and JPEG XR. Export a Web project as a wallpaper package for library import; see [Web interactive wallpaper](Web-Interactive-Wallpaper).
 
-## Notes
+## AI inputs and 3D wallpapers
 
-- **Web Interactive** wallpapers are packaged web projects embedded in a built-in player shell — no JS callbacks required. See [Web Interactive Wallpaper](Web-Interactive-Wallpaper) for the required `project.json` manifest and package structure.
+Style transfer and image enhancement accept `.jpg`, `.jpeg`, `.png`, `.bmp` and `.webp`. SVG is supported for wallpaper playback but is not an AI input format.
 
-- **SVG** is supported as a static image rendered through WebView2. SVG is intentionally excluded from AI features (Style Transfer, Super Resolution) because OpenCV's `ImRead` cannot parse vector formats.
+When available for an image, choose regular or depth-based parallax. Depth-based parallax generates a local depth map using Depth Anything V2 and reuses cached depth data when possible. See [AI features](AI-Features).
 
-- **AI features** (Style Transfer, Super Resolution) accept `.jpg` `.jpeg` `.png` `.bmp` `.webp` only — this subset is tracked separately as `FimageAI` internally.
-
-- **Video** playback runs inside WebView2. Hardware decoding availability depends on the system's GPU driver and codec support, which is outside VirtualPaper's control.
-
-- **`.apng`** (Animated PNG) is classified as `FGif` alongside `.gif` and follows the same runtime path.
+Implementation: [file validation and extension mapping](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/VirtualPaper.Common/Utils/Files/FileFilter.cs).

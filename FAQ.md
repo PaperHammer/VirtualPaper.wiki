@@ -1,45 +1,51 @@
-## General
+# Frequently asked questions
 
-**Q: What are the system requirements?**
-Windows 10 (build 19041) or above, with .NET 8.0 installed.
+[English](FAQ) | [简体中文](FAQ.zh.CN)
 
-**Q: Does VirtualPaper affect system performance?**
-VirtualPaper pauses wallpaper playback automatically when a full-screen application is in the foreground, so gaming and video performance are not impacted.
+## Installation and startup
 
-**Q: Are wallpapers backed up?**
-Wallpaper files and their effect configurations are stored in the directory configured under **Settings → Wallpaper Directory**. Back up that folder to preserve your library.
+**Which Windows and .NET versions are required?**
 
----
+Windows 10 version 2004/build 19041 or newer, including Windows 11, on x64. EXE setup installs missing x64 .NET 10 Desktop and ASP.NET Core 10 runtimes; MSIX includes .NET. WebView2 is also required. See [Installation](Installation).
 
-## Wallpapers
+**The application does not start. What should I report?**
 
-**Q: My wallpaper is not displaying. What should I check?**
-- Confirm the file format is in the [supported list](Supported-File-Types).
-- Check that the file path does not contain unsupported characters.
-- Try re-applying the wallpaper from the library.
+Check the installed channel, runtime prerequisites and WebView2. For the standard EXE installation, logs are under `%LOCALAPPDATA%\VirtualPaper\logs` (Core and UI subfolders); MSIX storage can be package-isolated. Report the application version/channel, Windows version, reproduction steps and relevant logs through [Issues](https://github.com/PaperHammer/VirtualPaper/issues/new?template=bug_report.yml). Review logs before sharing personal paths or other private information.
 
-**Q: Can I use the same wallpaper on all monitors?**
-Yes — set the arrangement mode to **Duplicate** in Wallpaper Settings.
+## Library and backups
 
-**Q: How do I create a Web Interactive wallpaper?**
-See [Web Interactive Wallpaper](Web-Interactive-Wallpaper) for the required package structure.
+**Why is the library empty or missing a wallpaper?**
 
----
+Clear search, type/tag filters and favorites-only filtering. Confirm the storage path exists and that import completed. A failed or unsupported file does not mean the rest of a batch failed. Click reported unsupported paths to locate those files.
 
-## AI Features
+**Does VirtualPaper automatically back up everything?**
 
-**Q: Does AI processing require an internet connection?**
-No. All AI models run locally on your machine.
+No. Back up both ordinary and built-in wallpaper libraries, editable project directories and application configuration. Favorites, custom tags and presets also use application-level storage. Changing Storage path migrates the two libraries, not every preference. See [Application settings](Application-Settings).
 
----
+**Can I use one wallpaper on every monitor?**
 
-## Troubleshooting
+Yes: use Duplicate, or Expand to span one wallpaper across the desktop. See [Wallpaper settings](Wallpaper-Settings).
 
-**Q: VirtualPaper crashes on startup.**
-1. Verify .NET 8.0 is installed.
-2. Check the log file at `%AppData%\VirtualPaper\logs\` for details.
-3. [File a bug report](https://github.com/PaperHammer/VirtualPaper/issues/new?template=bug_report.yml) with the log attached.
+## AI and performance
 
-**Q: The screen saver does not activate.**
-- Confirm **IsScreenSaverOn** is enabled in Settings.
-- Check that no whitelisted process is running in the foreground.
+**Are AI images uploaded?**
+
+Image inference runs locally. Web wallpaper content, updates and dependency installation may still use the network. AI processing does not grant extra rights in source material or results. [AI features](AI-Features).
+
+**Why is there no GPU checkbox, or why did a task use the CPU?**
+
+Enable hardware acceleration in General settings, then restart the main interface. Only supported enhancement stages expose the option; style transfer itself and depth estimation keep CPU-preferred processing. GPU failures can also fall back to CPU. Acceleration primarily changes performance, not the model's artistic quality.
+
+**Can I close after an AI task finishes?**
+
+Save the result to a file or add it to the library first. A temporary result or a dismissed warning is not a saved result. Temporary data can be cleaned on the next launch.
+
+**Will pausing wallpapers remove all performance impact?**
+
+Playback rules can reduce resource use. Actual impact still depends on wallpaper complexity, display count, codecs and hardware; zero impact is not guaranteed.
+
+## Screen saver
+
+**Why has the screen saver not started?**
+
+Enable it in the Screen saver settings, set a waiting time and apply a wallpaper to the primary monitor. Input restarts the timer; fullscreen/presentation activity or a foreground application on its exclusion list can suppress it. [Screen saver](Screen-Saver).

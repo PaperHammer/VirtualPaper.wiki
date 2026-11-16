@@ -1,25 +1,31 @@
-## Language
+## English
 
-- [English](Home)
-- [中文](Home.zh.CN)
-
-## Getting Started
-
+- [Home](Home)
 - [Installation](Installation)
-- [Supported File Types](Supported-File-Types)
-
-## Configuration
-
-- [Wallpaper Settings](Wallpaper-Settings)
-- [Screen Saver](Screen-Saver)
-
-## Features
-
-- [AI Features](AI-Features)
-- [Creation-Image Effects](Image-Effects)
-- [Web Interactive Wallpaper](Web-Interactive-Wallpaper)
-
-## Community
-
-- [Contributing](Contributing)
+- [Supported file types](Supported-File-Types)
+- [Wallpaper library](Wallpaper-Library)
+- [Wallpaper settings](Wallpaper-Settings)
+- [Effect presets](Effect-Presets)
+- [Application settings](Application-Settings)
+- [AI features](AI-Features)
+- [Image editor and effects](Image-Effects)
+- [Web interactive wallpaper](Web-Interactive-Wallpaper)
+- [Screen saver](Screen-Saver)
 - [FAQ](FAQ)
+- [Contributing](Contributing)
+
+## 简体中文
+
+- [首页](Home.zh.CN)
+- [安装与升级](Installation.zh.CN)
+- [支持的文件类型](Supported-File-Types.zh.CN)
+- [壁纸库](Wallpaper-Library.zh.CN)
+- [壁纸设置](Wallpaper-Settings.zh.CN)
+- [效果预设](Effect-Presets.zh.CN)
+- [应用设置](Application-Settings.zh.CN)
+- [AI 功能](AI-Features.zh.CN)
+- [图像编辑与效果](Image-Effects.zh.CN)
+- [Web 交互型壁纸](Web-Interactive-Wallpaper.zh.CN)
+- [屏保](Screen-Saver.zh.CN)
+- [常见问题](FAQ.zh.CN)
+- [参与贡献](Contributing.zh.CN)
