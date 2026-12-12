@@ -14,6 +14,15 @@
 
 The .NET SDK is for development; users do not need to install it. An existing .NET 8 installation does not replace the required .NET 10 runtimes.
 
+## Choose a download
+
+The **Microsoft Store and EXE editions are both free, have the same features, and are updated in sync**. Choose the installation method you prefer:
+
+- [Microsoft Store](https://apps.microsoft.com/detail/9PNNND6CC1J0): install and receive updates through the Store; .NET is packaged with the app.
+- [EXE installer](https://github.com/PaperHammer/VirtualPaper/releases/latest): install using setup, which checks missing runtime prerequisites.
+
+The packaging/update delivery differs; there is no separate set of paid or Store-only product features.
+
 ## EXE installation
 
 1. Download the installer from [Releases](https://github.com/PaperHammer/VirtualPaper/releases/latest).

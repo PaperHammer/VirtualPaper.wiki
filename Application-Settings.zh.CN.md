@@ -10,7 +10,7 @@
 
 ## 动画与硬件加速
 
-两个开关均位于 **设置 → 常规** 的自动启动设置下方。
+两个开关均位于 **设置 → 常规**；语言选择位于自动启动设置下方。
 
 | 设置 | 作用 |
 | --- | --- |
@@ -27,10 +27,18 @@
 
 修改壁纸库位置不会迁移全部应用设置。请分别备份壁纸库、可编辑工程和应用配置。普通 EXE 版本的数据目录为 `%LOCALAPPDATA%\VirtualPaper`；MSIX 安装可能使用包隔离存储。
 
+## 隐私与权限
+
+独立设置页显示位置、壁纸输入、前台应用规则、启动项、本地 AI 告知及系统音频的当前状态和管理入口，切回应用时刷新。EXE 启动项状态表示条目是否存在；是否启用仍以 Windows 启动应用设置为准。
+
+壁纸输入可选关闭、仅鼠标、鼠标与键盘，并可单独控制桌面外指针移动转发。它只影响交互壁纸的输入转发，应用运行期间的屏保活动检测仍有效；Web 壁纸浏览器权限单独管理。
+
+系统音频默认关闭，需要明确同意；仅使用系统播放声音，不使用麦克风，不保存或上传原始音频。同意会在后续启动保持，直到在此关闭。详见[音乐响应与频谱](Music-Reactive-Effects.zh.CN)。
+
 ## 隐私、AI 处理与相关权利
 
 应用内置十种界面语言的离线隐私政策、AI 处理与权利说明、版权信息，可从设置／关于中的相应入口阅读，无需联网打开文档。首次执行 AI 操作时会要求确认 AI 使用说明。
 
 图像推理在本地完成，但 Web 壁纸仍可能访问在线内容，更新检查和运行时补装也可能联网。AI 处理不会为输入素材或输出结果额外赋予使用许可或著作权。
 
-[隐私政策](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/legal/zh-CN/README.md#privacy-policy) · [AI 处理与权利](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/legal/zh-CN/README.md#ai-processing-and-rights) · [版权与许可证](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/doc/legal/zh-CN/README.md#copyright-and-licenses)
+[隐私政策](https://github.com/PaperHammer/VirtualPaper/blob/07d4e1519fb9f4c03e0292286876f29d4c4d0875/doc/legal/zh-CN/README.md#privacy-policy) · [AI 处理与权利](https://github.com/PaperHammer/VirtualPaper/blob/07d4e1519fb9f4c03e0292286876f29d4c4d0875/doc/legal/zh-CN/README.md#ai-processing-and-rights) · [版权与许可证](https://github.com/PaperHammer/VirtualPaper/blob/07d4e1519fb9f4c03e0292286876f29d4c4d0875/doc/legal/zh-CN/README.md#copyright-and-licenses)

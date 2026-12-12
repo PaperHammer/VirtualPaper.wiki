@@ -14,6 +14,15 @@
 
 普通用户无需安装开发用的 .NET SDK。电脑中已有的 .NET 8 不能代替新版需要的 .NET 10 运行时。
 
+## 选择下载方式
+
+**Microsoft Store 与 EXE 版本均免费、功能一致、同步更新**，按偏好选择即可：
+
+- [Microsoft Store](https://apps.microsoft.com/detail/9PNNND6CC1J0)：通过商店安装和更新，包内自带 .NET。
+- [EXE 安装器](https://github.com/PaperHammer/VirtualPaper/releases/latest)：通过安装程序安装，并检测补装缺失运行时。
+
+不同的是打包和更新分发方式，不存在单独收费或商店独占的产品功能。
+
 ## EXE 安装
 
 1. 从[发行页面](https://github.com/PaperHammer/VirtualPaper/releases/latest)下载安装程序。

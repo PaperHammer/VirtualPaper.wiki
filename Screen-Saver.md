@@ -2,39 +2,33 @@
 
 [English](Screen-Saver) | [简体中文](Screen-Saver.zh.CN)
 
-## Set up
+## Select a source and displays
 
-1. Apply a wallpaper to the primary monitor and keep the VirtualPaper Core/tray process running.
-2. Open Screen saver settings, enable it and choose the waiting time.
-3. Choose the available overlay effect, such as bubbles, if desired.
-4. Decide whether dismissing it should lock Windows.
+Keep the VirtualPaper Core/tray process running, then open Screen saver settings. Choose **desktop wallpaper**, **library wallpaper** or a **slideshow group** as the source. A library or group source does not require a wallpaper already running on the primary monitor. Select all displays or a particular display, then set the idle waiting time and enable the feature.
 
-The main-interface hardware-acceleration switch does not control this separate screen-saver process. This feature is managed by VirtualPaper; it does not register a Windows `.scr` screen saver or use the Windows screen-saver selection dialog.
+The screen saver is managed by VirtualPaper, not registered as a Windows `.scr` entry. The main-interface rendering switch does not turn this independent process into the same rendering mode.
+
+## Preview and extra information
+
+**Preview** starts the selected setup without waiting for idle time. Only one screen-saver session is active at once; preview and normal activation share its lifecycle. Preview exit does not lock Windows.
+
+Use the shared wallpaper effects and, where enabled, [music response/spectrum](Music-Reactive-Effects). A group source advances through enabled group members. Saved wallpaper runtime settings are reused where applicable.
+
+Extra information includes clock, date and wallpaper title. Clock/date and title have separate positions. Choose common time/date formats, text size and opacity, and optionally let the text float on screen. Preview your choice before leaving the settings page.
 
 ## Activation and dismissal
 
-Keyboard and mouse input reset the idle timer. At the end of the waiting time, Core requires a primary-monitor wallpaper and checks Windows notification state and the foreground-application exclusion list. Fullscreen, presentation, busy or not-present states can prevent activation; a matching excluded process restarts the wait.
+Mouse and keyboard activity update the idle baseline. Small pointer jitter is filtered while slow movement can still accumulate into activity. Detection remains active while the app runs even if wallpaper input forwarding is off or mouse-only.
 
-Input while the screen saver is running requests its normal exit. When lock-on-dismissal is enabled, that stop request also calls Windows locking. Leave the option disabled if you do not want dismissal to lock the session.
+Fullscreen/presentation activity and foreground apps on the exclusion list can suppress normal activation. Screen off, suspension, lock and unavailable session states stop or prevent screen-saver playback. After availability returns, normal idle waiting resumes; this is not a request to lock the session again.
 
-## How it is organized
-
-| Component | Responsibility |
-| --- | --- |
-| Core `ScrControl` | Idle timer, raw-input events, launch/stop decisions and cleanup |
-| `VirtualPaper.ScreenSaver.exe` | Independent fullscreen WPF/WebView2 playback and optional overlay |
-| Standard input/output messages | Request closure and report wallpaper load completion |
-| Windows Job Object | Tie the player's process lifetime to Core |
-
-`StartAsync` waits for pending plugin updates and starts the configured `DispatcherTimer` when enabled. Raw-input event handlers reset the timer. After pre-launch checks pass, Core launches the player using the primary wallpaper and runtime type. The player loads the shared Web player page and reports readiness; exit handling clears process state and restarts timing when appropriate.
-
-The two processes do not share process memory. This separation does not guarantee zero system-resource impact or instant response under all conditions.
+Input dismisses a running screen saver. **Lock on dismissal** applies to normal playback; leave it off if you do not want that input exit to lock Windows. Preview and environment-driven stops do not lock the session.
 
 ## Troubleshooting
 
-- Confirm the feature is enabled and the primary monitor has a wallpaper.
-- Check the exclusion list and foreground/fullscreen/presentation state.
-- Input, including unintended pointer movement, restarts the waiting time.
-- Check Core/player logs if playback fails. Stop VirtualPaper completely if you want its screen-saver management to stop as well.
+- Check the selected source, enabled group members and available display.
+- For desktop source, apply a usable desktop wallpaper; library/group sources are independent alternatives.
+- Check idle duration, app exclusions, fullscreen state and session/display availability.
+- If playback fails, review Core/player logs. Fully exit Core to stop its screen-saver management.
 
-Source: [Core control](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/VirtualPaper/Cores/ScreenSaver/ScrControl.cs) · [screen-saver player](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/VirtualPaper.ScreenSaver/MainWindow.xaml.cs).
+The separate player is attached to Core's lifetime job and is released on exit. Process isolation does not guarantee zero resource use or instantaneous cancellation.

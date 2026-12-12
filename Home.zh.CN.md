@@ -2,7 +2,7 @@
 
 [English](Home) | [简体中文](Home.zh.CN)
 
-VirtualPaper 是一款免费、开源的 Windows 壁纸软件，支持图片、动图、视频和交互式 Web 壁纸，并提供图像／Web 创作工具及本地 AI 图像处理。
+VirtualPaper 是一款免费、开源的 Windows 壁纸软件，支持图片、动图、视频和交互式 Web 壁纸，并提供分组轮播、景深虚化与音乐律动、屏保、图像／Web 创作和本地 AI 图像／视频处理。视频增强目前为实验性功能。
 
 ## 快速开始
 
@@ -17,10 +17,12 @@ VirtualPaper 是一款免费、开源的 Windows 壁纸软件，支持图片、�
 | --- | --- |
 | 素材与可编辑工程 | [支持的文件类型](Supported-File-Types.zh.CN) |
 | 收藏、标签、导入与内置壁纸 | [壁纸库](Wallpaper-Library.zh.CN) |
-| 多显示器、视差及氛围特效 | [壁纸设置](Wallpaper-Settings.zh.CN) |
+| 多显示器、景深、时间感知和锁屏 | [壁纸设置](Wallpaper-Settings.zh.CN) |
+| 分组、间隔、随机播放与恢复 | [壁纸轮播](Wallpaper-Slideshow.zh.CN) |
+| 采集同意、氛围响应与八种频谱 | [音乐律动](Music-Reactive-Effects.zh.CN) |
 | 保存和复用效果 | [效果预设](Effect-Presets.zh.CN) |
-| 语言、动画、硬件加速与存储 | [应用设置](Application-Settings.zh.CN) |
-| 风格迁移、图像增强与深度图 | [AI 功能](AI-Features.zh.CN) |
+| 语言、隐私与权限、硬件加速及存储 | [应用设置](Application-Settings.zh.CN) |
+| 风格迁移、图像／视频增强、插帧与深度图 | [AI 功能](AI-Features.zh.CN) |
 | 图像工程与画布效果 | [图像编辑与效果](Image-Effects.zh.CN) |
 | Web 工程、实时预览与壁纸包 | [Web 交互型壁纸](Web-Interactive-Wallpaper.zh.CN) |
 | 空闲播放与锁定 | [屏保](Screen-Saver.zh.CN) |

@@ -26,10 +26,16 @@
 
 图像编辑器可导出 PNG、BMP、JPEG、JPEG XR；Web 工程导出为壁纸包后再导入壁纸库，详见 [Web 交互型壁纸](Web-Interactive-Wallpaper.zh.CN)。
 
+## 视频增强输入
+
+实验性视频增强支持 `.mp4`、`.m4v`、`.mov`、`.mkv`、`.avi`、`.wmv`、`.asf`、`.3gp`、`.3g2`。在支持的编码／容器范围内，输出保留源容器及原有额外轨道。WebM 仍可作为壁纸播放，但不作为视频增强输入。增强接受受支持的 8-bit SDR 素材，拒绝 HDR／高位深输入。
+
+部分增强输出可以保存或用关联播放器打开，但不能导入壁纸库。尺寸／FPS 选项及预览、对比的区别见 [AI 功能](AI-Features.zh.CN)。
+
 ## AI 输入与 3D 壁纸
 
 风格迁移、图像增强支持 `.jpg`、`.jpeg`、`.png`、`.bmp`、`.webp`。SVG 可用于壁纸播放，但不作为 AI 输入格式。
 
 图片支持相应运行方式时，可选择普通或基于深度图的视差。深度视差使用 Depth Anything V2 在本地生成深度图，并在可用时复用缓存。详见 [AI 功能](AI-Features.zh.CN)。
 
-实现参考：[文件验证与扩展名映射](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/VirtualPaper.Common/Utils/Files/FileFilter.cs)。
+实现参考：[文件验证与扩展名映射](https://github.com/PaperHammer/VirtualPaper/blob/07d4e1519fb9f4c03e0292286876f29d4c4d0875/src/VirtualPaper.Common/Utils/Files/FileFilter.cs)。

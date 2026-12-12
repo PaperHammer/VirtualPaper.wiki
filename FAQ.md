@@ -12,6 +12,10 @@ Windows 10 version 2004/build 19041 or newer, including Windows 11, on x64. EXE 
 
 Check the installed channel, runtime prerequisites and WebView2. For the standard EXE installation, logs are under `%LOCALAPPDATA%\VirtualPaper\logs` (Core and UI subfolders); MSIX storage can be package-isolated. Report the application version/channel, Windows version, reproduction steps and relevant logs through [Issues](https://github.com/PaperHammer/VirtualPaper/issues/new?template=bug_report.yml). Review logs before sharing personal paths or other private information.
 
+**Are the Store and EXE editions different?**
+
+They are both free, have the same features, and are updated in sync. Installation/runtime packaging and update delivery differ. Choose the channel you prefer; see [Installation](Installation).
+
 ## Library and backups
 
 **Why is the library empty or missing a wallpaper?**
@@ -48,4 +52,14 @@ Playback rules can reduce resource use. Actual impact still depends on wallpaper
 
 **Why has the screen saver not started?**
 
-Enable it in the Screen saver settings, set a waiting time and apply a wallpaper to the primary monitor. Input restarts the timer; fullscreen/presentation activity or a foreground application on its exclusion list can suppress it. [Screen saver](Screen-Saver).
+Enable it, choose a usable desktop/library/group source and a display, and set the waiting time. Only desktop source requires a corresponding desktop wallpaper. Input, fullscreen/presentation activity, app exclusions and session/display availability can postpone it. [Screen saver](Screen-Saver).
+
+## Music and video enhancement
+
+**Why is the spectrum invisible?**
+
+Allow system audio capture, enable the spectrum and play audible system sound. Silence produces no active spectrum. Check intensity, size, position and device status; see [music-reactive effects](Music-Reactive-Effects).
+
+**Why is video Quality Restore slow even at the original size?**
+
+It still enhances frames with a model before returning to the original dimensions. Try Fast processing or a shorter clip. For interpolation without super resolution, select 1× and a higher FPS. Video enhancement is experimental; source material, output dimensions and hardware determine time and quality.

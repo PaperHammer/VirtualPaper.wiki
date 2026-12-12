@@ -25,8 +25,8 @@
 | 保存 | 按名称保存自定义预设 |
 | 删除 | 二次确认后删除自定义预设 |
 
-壁纸选择列表显示缩略图与名称，支持名称／作者搜索及收藏筛选。新草稿不是已保存的列表项；发生修改后会出现未保存提示，如需保留请在切换或关闭前保存。内置项不允许覆盖或删除。
+壁纸选择列表显示缩略图与名称，支持名称／作者搜索及收藏筛选。新草稿不是已保存的列表项；右侧“未保存”反映与已保存值的差异，全部改回原值后会消失。点击“保存”保留修改；有未保存内容时关闭会二次确认。内置项不允许覆盖或删除。
 
 **壁纸类型／适用于** 表示兼容范围，不是立即应用命令。通用预设可跨受支持类型复用；类型专用预设可包含相应的缩放、视差等参数。在管理器保存预设后，仍需到壁纸的效果面板单独应用。
 
-自定义预设保存在应用数据目录中的 `effect_presets.json`，独立于壁纸文件夹，备份时应一并保留。[存储实现](https://github.com/PaperHammer/VirtualPaper/blob/1ef3be86cdfa78cf319bfa5795b60303e7ebe367/src/VirtualPaper.Common/Runtime/PlayerWeb/EffectPresetStore.cs)。
+自定义预设保存在应用数据目录中的 `effect_presets.json`，独立于壁纸文件夹，备份时应一并保留。[存储实现](https://github.com/PaperHammer/VirtualPaper/blob/07d4e1519fb9f4c03e0292286876f29d4c4d0875/src/VirtualPaper.Common/Runtime/PlayerWeb/EffectPresetStore.cs)。
